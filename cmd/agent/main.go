@@ -42,8 +42,14 @@ func main() {
     if err != nil {
         panic(err)
     }
+    
+    startURL := "https://lavka.yandex.ru/"
 
-    _, err = page.Goto("https://example.com")
+    if len(os.Args) > 1{
+        startURL = os.Args[1]
+    }
+
+    _, err = page.Goto(startURL)
     if err != nil {
         panic(err)
     }
